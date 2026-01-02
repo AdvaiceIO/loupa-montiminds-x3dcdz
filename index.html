@@ -1,0 +1,1409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Transform daily routines into joyful learning experiences with simple, screen-free activities for your 3-5 year old.">
+  <title>montiminds</title>
+  <link rel="icon" href="https://app.loupa.ai/lovable-uploads/74e35cca-d461-4e91-bc62-5df9b90a77fe.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=DM+Serif+Display&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #8C7467;
+      --primary-light: #a38f85;
+      --secondary: #DED8CD;
+      --accent: #8C7467;
+      --bg: #EFECE6;
+      --text: #503724;
+      --text-light: #503724;
+      --radius-sm: 12px;
+      --radius-md: 20px;
+      --radius-lg: 32px;
+      --radius-xl: 48px;
+      --shadow-sm: 0 2px 8px rgba(0,0,0,0.04);
+      --shadow-md: 0 8px 32px rgba(0,0,0,0.08);
+      --shadow-lg: 0 24px 64px rgba(0,0,0,0.12);
+      --shadow-glow: 0 8px 40px color-mix(in srgb, var(--primary) 30%, transparent);
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    html {
+      scroll-behavior: smooth;
+    }
+    
+    body {
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      font-size: 17px;
+      overflow-x: hidden;
+    }
+    
+    /* Animations */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-20px) rotate(2deg); }
+    }
+    
+    @keyframes blob {
+      0%, 100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+      50% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
+    }
+    
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 8px 40px color-mix(in srgb, var(--primary) 30%, transparent); }
+      50% { box-shadow: 0 12px 60px color-mix(in srgb, var(--primary) 50%, transparent); }
+    }
+    
+    .animate-in {
+      animation: fadeInUp 0.8s ease-out forwards;
+      opacity: 0;
+    }
+    
+    /* Decorative Blobs */
+    .blob {
+      position: absolute;
+      filter: blur(80px);
+      opacity: 0.5;
+      animation: blob 8s ease-in-out infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+    
+    .blob-1 {
+      width: 400px;
+      height: 400px;
+      background: linear-gradient(135deg, var(--primary-light), var(--accent));
+      top: -100px;
+      right: -100px;
+    }
+    
+    .blob-2 {
+      width: 300px;
+      height: 300px;
+      background: linear-gradient(135deg, var(--accent), var(--primary));
+      bottom: -50px;
+      left: -100px;
+      animation-delay: -4s;
+    }
+    
+    .blob-3 {
+      width: 250px;
+      height: 250px;
+      background: var(--secondary);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      opacity: 0.3;
+    }
+    
+    /* Container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 1;
+    }
+    
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 18px 36px;
+      font-size: 17px;
+      font-weight: 600;
+      font-family: inherit;
+      text-decoration: none;
+      border-radius: 100px;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: pointer;
+      border: none;
+    }
+    
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      box-shadow: var(--shadow-glow);
+    }
+    
+    .btn-primary:hover {
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 16px 48px color-mix(in srgb, var(--primary) 40%, transparent);
+    }
+    
+    .btn-primary:active {
+      transform: translateY(-2px) scale(1);
+    }
+    
+    .btn-arrow {
+      transition: transform 0.3s ease;
+    }
+    
+    .btn:hover .btn-arrow {
+      transform: translateX(4px);
+    }
+    
+    /* ============ HERO SECTION ============ */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 100px 0 80px;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(180deg, var(--bg) 0%, var(--secondary) 100%);
+    }
+    
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      background: white;
+      border: 1px solid rgba(0,0,0,0.06);
+      border-radius: 100px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-light);
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+    
+    .hero-badge-icon {
+      font-size: 16px;
+    }
+    
+    .hero-content h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      font-weight: 400;
+      line-height: 1.1;
+      margin-bottom: 24px;
+      color: var(--text);
+    }
+    
+    .hero-content h1 .accent {
+      color: var(--primary);
+    }
+    
+    .hero-content > p {
+      font-size: 1.2rem;
+      color: var(--text-light);
+      margin-bottom: 32px;
+      max-width: 480px;
+      line-height: 1.8;
+    }
+    
+    .hero-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 40px;
+    }
+    
+    .hero-chip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      background: white;
+      border-radius: 100px;
+      font-size: 14px;
+      font-weight: 500;
+      box-shadow: var(--shadow-md);
+      border: 1px solid rgba(0,0,0,0.04);
+    }
+    
+    .chip-check {
+      color: var(--primary);
+      font-weight: 700;
+    }
+    
+    .hero-image-wrapper {
+      position: relative;
+    }
+    
+    .hero-image-container {
+      position: relative;
+      animation: float 6s ease-in-out infinite;
+    }
+    
+    .hero-image-bg {
+      position: absolute;
+      inset: -20px;
+      background: linear-gradient(135deg, var(--primary-light), var(--accent));
+      border-radius: var(--radius-xl);
+      opacity: 0.2;
+      animation: blob 10s ease-in-out infinite;
+    }
+    
+    .hero-image {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4/3;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+    
+    .hero-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    
+    .hero-image-placeholder {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, var(--secondary), var(--primary-light));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5rem;
+    }
+    
+    /* ============ FEATURES GRID SECTION ============ */
+    .features-section {
+      padding: 120px 0;
+      background: white;
+      position: relative;
+    }
+    
+    .section-header {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto 64px;
+    }
+    
+    .section-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      background: color-mix(in srgb, var(--primary) 10%, transparent);
+      color: var(--primary);
+      border-radius: 100px;
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 20px;
+    }
+    
+    .section-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 400;
+      margin-bottom: 16px;
+      color: var(--text);
+    }
+    
+    .section-subtitle {
+      font-size: 1.1rem;
+      color: var(--text-light);
+      line-height: 1.7;
+    }
+    
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+    
+    .benefit-card {
+      padding: 40px 32px;
+      background: var(--bg);
+      border: 1px solid rgba(0,0,0,0.04);
+      border-radius: var(--radius-md);
+      text-align: center;
+      transition: all 0.4s ease;
+      animation: fadeInUp 0.6s ease-out forwards;
+      opacity: 0;
+    }
+    
+    .benefit-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-lg);
+      border-color: transparent;
+    }
+    
+    .benefit-icon {
+      font-size: 3rem;
+      margin-bottom: 20px;
+      display: block;
+    }
+    
+    .benefit-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+    
+    .benefit-desc {
+      color: var(--text-light);
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+    
+    /* ============ SHOWCASE CARD SECTION ============ */
+    .showcase-section {
+      padding: 80px 0;
+      background: var(--bg);
+    }
+    
+    .showcase-card {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      border-radius: var(--radius-xl);
+      padding: 64px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .showcase-card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -20%;
+      width: 60%;
+      height: 200%;
+      background: rgba(255,255,255,0.1);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    
+    .showcase-content {
+      position: relative;
+      z-index: 1;
+    }
+    
+    .showcase-content h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(1.75rem, 3vw, 2.5rem);
+      font-weight: 400;
+      margin-bottom: 20px;
+    }
+    
+    .showcase-content > p {
+      opacity: 0.9;
+      font-size: 1.1rem;
+      line-height: 1.8;
+      margin-bottom: 32px;
+    }
+    
+    .showcase-list {
+      list-style: none;
+    }
+    
+    .showcase-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 10px 0;
+      font-size: 1rem;
+    }
+    
+    .showcase-list li span {
+      background: rgba(255,255,255,0.2);
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+    
+    .showcase-image {
+      position: relative;
+      z-index: 1;
+    }
+    
+    .showcase-image img {
+      width: 100%;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+    }
+    
+    .showcase-image-placeholder {
+      width: 100%;
+      aspect-ratio: 4/3;
+      background: rgba(255,255,255,0.15);
+      border-radius: var(--radius-lg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+    }
+    
+    /* ============ ALTERNATING FEATURE SECTIONS ============ */
+    .feature-section {
+      padding: 100px 0;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .feature-section:nth-child(even) {
+      background: var(--secondary);
+    }
+    
+    .feature-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    
+    .feature-grid.reverse {
+      direction: rtl;
+    }
+    
+    .feature-grid.reverse > * {
+      direction: ltr;
+    }
+    
+    .feature-content {
+      max-width: 480px;
+    }
+    
+    .feature-content h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(1.75rem, 3vw, 2.5rem);
+      font-weight: 400;
+      margin-bottom: 24px;
+      color: var(--text);
+    }
+    
+    .feature-content p {
+      color: var(--text-light);
+      font-size: 1.1rem;
+      line-height: 1.8;
+    }
+    
+    .feature-image {
+      position: relative;
+    }
+    
+    .feature-image-bg {
+      position: absolute;
+      inset: -15px;
+      background: linear-gradient(135deg, var(--primary-light), var(--accent));
+      border-radius: var(--radius-lg);
+      opacity: 0.15;
+    }
+    
+    .feature-image img {
+      position: relative;
+      width: 100%;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-md);
+    }
+    
+    .feature-image-placeholder {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4/3;
+      background: linear-gradient(135deg, var(--secondary), var(--primary-light));
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+    }
+    
+    /* ============ ICON FEATURES SECTION ============ */
+    .icon-section {
+      padding: 100px 0;
+      background: white;
+    }
+    
+    .icon-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+    
+    .icon-card {
+      text-align: center;
+      padding: 40px 24px;
+      background: var(--bg);
+      border: 1px solid rgba(0,0,0,0.04);
+      border-radius: var(--radius-md);
+      transition: all 0.3s ease;
+      animation: fadeInUp 0.6s ease-out forwards;
+      opacity: 0;
+    }
+    
+    .icon-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+    
+    .icon-badge {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 20px;
+      background: linear-gradient(135deg, var(--primary-light), var(--accent));
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.75rem;
+    }
+    
+    .icon-card h4 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+    
+    .icon-card p {
+      color: var(--text-light);
+      font-size: 0.9rem;
+    }
+    
+    /* ============ TARGET AUDIENCE SECTION ============ */
+    .audience-section {
+      padding: 100px 0;
+      background: var(--secondary);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .audience-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    
+    .audience-content h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(1.75rem, 3vw, 2.5rem);
+      font-weight: 400;
+      margin-bottom: 20px;
+      color: var(--text);
+    }
+    
+    .audience-content > p {
+      color: var(--text-light);
+      font-size: 1.1rem;
+      margin-bottom: 32px;
+      line-height: 1.8;
+    }
+    
+    .audience-list {
+      list-style: none;
+    }
+    
+    .audience-list li {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 0;
+      font-size: 1.05rem;
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+    }
+    
+    .audience-list li:last-child {
+      border-bottom: none;
+    }
+    
+    .check-badge {
+      width: 28px;
+      height: 28px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: bold;
+      flex-shrink: 0;
+    }
+    
+    .audience-visual {
+      position: relative;
+    }
+    
+    .audience-image {
+      width: 100%;
+      aspect-ratio: 1;
+      background: linear-gradient(135deg, var(--primary-light), var(--accent));
+      border-radius: var(--radius-xl);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 6rem;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .audience-image::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.3), transparent 50%);
+    }
+    
+    /* ============ FAQ SECTION ============ */
+    .faq-section {
+      padding: 100px 0;
+      background: white;
+    }
+    
+    .faq-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 80px;
+      align-items: start;
+    }
+    
+    .faq-header h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(1.75rem, 3vw, 2.5rem);
+      font-weight: 400;
+      margin-bottom: 20px;
+      color: var(--text);
+    }
+    
+    .faq-header p {
+      color: var(--text-light);
+      font-size: 1.05rem;
+      line-height: 1.7;
+      margin-bottom: 32px;
+    }
+    
+    .faq-decoration {
+      width: 100%;
+      aspect-ratio: 4/3;
+      background: linear-gradient(135deg, var(--secondary), var(--primary-light));
+      border-radius: var(--radius-lg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+    }
+    
+    .faq-container {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    
+    .faq-item {
+      background: var(--bg);
+      border: 1px solid rgba(0,0,0,0.04);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+    
+    .faq-item:hover {
+      border-color: rgba(0,0,0,0.08);
+    }
+    
+    .faq-toggle {
+      display: none;
+    }
+    
+    .faq-question {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    
+    .faq-question:hover {
+      color: var(--primary);
+    }
+    
+    .faq-chevron {
+      transition: transform 0.3s ease;
+      flex-shrink: 0;
+    }
+    
+    .faq-toggle:checked + .faq-question .faq-chevron {
+      transform: rotate(180deg);
+    }
+    
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+    
+    .faq-toggle:checked ~ .faq-answer {
+      max-height: 400px;
+    }
+    
+    .faq-answer p {
+      padding: 0 24px 24px;
+      color: var(--text-light);
+      line-height: 1.8;
+    }
+    
+    /* ============ TESTIMONIALS SECTION ============ */
+    .testimonials-section {
+      padding: 100px 0;
+      background: var(--secondary);
+    }
+    
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    
+    .testimonial-card {
+      background: white;
+      padding: 40px 32px;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      transition: all 0.4s ease;
+      animation: fadeInUp 0.6s ease-out forwards;
+      opacity: 0;
+    }
+    
+    .testimonial-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-lg);
+    }
+    
+    .testimonial-rating {
+      font-size: 1.25rem;
+      margin-bottom: 20px;
+    }
+    
+    .testimonial-quote {
+      font-size: 1.05rem;
+      font-style: italic;
+      color: var(--text);
+      margin-bottom: 24px;
+      line-height: 1.7;
+    }
+    
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    
+    .author-avatar {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+    
+    .author-info strong {
+      display: block;
+      font-size: 1rem;
+      margin-bottom: 2px;
+    }
+    
+    .author-info span {
+      color: var(--text-light);
+      font-size: 0.9rem;
+    }
+    
+    /* ============ FINAL CTA SECTION ============ */
+    .final-cta {
+      padding: 140px 0;
+      background: var(--text);
+      color: white;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .final-cta::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -20%;
+      width: 100%;
+      height: 200%;
+      background: radial-gradient(circle, var(--primary) 0%, transparent 60%);
+      opacity: 0.15;
+    }
+    
+    .final-cta-content {
+      position: relative;
+      z-index: 1;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    
+    .final-cta h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 400;
+      margin-bottom: 20px;
+    }
+    
+    .final-cta > p,
+    .final-cta-content > p {
+      font-size: 1.2rem;
+      opacity: 0.85;
+      margin-bottom: 16px;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    
+    .price-display {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 800;
+      margin: 40px 0;
+      padding: 20px 48px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: var(--radius-lg);
+    }
+    
+    .final-cta .btn-primary {
+      font-size: 1.2rem;
+      padding: 22px 48px;
+      animation: pulse-glow 3s infinite;
+    }
+    
+    .trust-badges {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      margin-top: 48px;
+      opacity: 0.7;
+      font-size: 0.9rem;
+    }
+    
+    .trust-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    /* ============ FOOTER ============ */
+    .footer {
+      padding: 48px 0;
+      background: color-mix(in srgb, var(--text) 90%, black);
+      color: white;
+      text-align: center;
+    }
+    
+    .footer p {
+      opacity: 0.6;
+      font-size: 0.9rem;
+    }
+    
+    .footer a {
+      color: white;
+      opacity: 0.8;
+      text-decoration: none;
+      transition: opacity 0.3s;
+    }
+    
+    .footer a:hover {
+      opacity: 1;
+    }
+    
+    /* ============ STICKY MOBILE CTA ============ */
+    .sticky-cta {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 16px 20px;
+      background: white;
+      box-shadow: 0 -4px 24px rgba(0,0,0,0.12);
+      z-index: 1000;
+    }
+    
+    .sticky-cta .btn {
+      width: 100%;
+    }
+    
+    /* ============ RESPONSIVE ============ */
+    @media (max-width: 1024px) {
+      .icon-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      
+      .faq-grid {
+        grid-template-columns: 1fr;
+        gap: 48px;
+      }
+      
+      .faq-decoration {
+        display: none;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .hero-grid,
+      .feature-grid,
+      .showcase-card,
+      .audience-grid {
+        grid-template-columns: 1fr;
+        gap: 48px;
+      }
+      
+      .feature-grid.reverse {
+        direction: ltr;
+      }
+      
+      .hero-image-wrapper {
+        order: -1;
+      }
+      
+      .testimonials-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .showcase-card {
+        padding: 40px 24px;
+      }
+      
+      .sticky-cta {
+        display: block;
+      }
+      
+      .final-cta {
+        padding-bottom: 160px;
+      }
+      
+      .hero {
+        min-height: auto;
+        padding: 80px 0 60px;
+      }
+      
+      section {
+        padding: 80px 0;
+      }
+      
+      .blob-1, .blob-2 {
+        width: 200px;
+        height: 200px;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .icon-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .btn {
+        padding: 16px 28px;
+        font-size: 16px;
+      }
+      
+      .price-display {
+        font-size: 2.5rem;
+        padding: 16px 32px;
+      }
+      
+      .trust-badges {
+        flex-direction: column;
+        gap: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-content animate-in">
+          <div class="hero-badge">
+            <span class="hero-badge-icon">✨</span>
+            Now Available
+          </div>
+          <h1><span class="accent">Montessori</span> Magic, Simplified for Your Busy Life.</h1>
+          <p>Transform daily routines into joyful learning experiences with simple, screen-free activities for your 3-5 year old.</p>
+          <div class="hero-chips">
+            <div class="hero-chip"><span class="chip-check">✓</span> Simple Activities</div><div class="hero-chip"><span class="chip-check">✓</span> Screen-Free Learning</div><div class="hero-chip"><span class="chip-check">✓</span> Uses Home Materials</div>
+          </div>
+          <a href="https://advaice.io" class="btn btn-primary">
+            Buy Now
+            <span class="btn-arrow">→</span>
+          </a>
+        </div>
+        <div class="hero-image-wrapper">
+          <div class="hero-image-container">
+            <div class="hero-image-bg"></div>
+            <div class="hero-image">
+              <img src="https://nyrslifytgbluamxpqzq.supabase.co/storage/v1/object/public/website-images/montiminds-x3dcdz/hero.png" alt="montiminds" loading="eager">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Benefits Grid Section -->
+  <section class="features-section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-badge">
+          <span>⚡</span> Benefits
+        </div>
+        <h2 class="section-title">Why You'll Love It</h2>
+        <p class="section-subtitle">Everything you need, in one place.</p>
+      </div>
+      <div class="benefits-grid">
+        
+    <div class="benefit-card" style="animation-delay: 0s">
+      <div class="benefit-icon">⚡</div>
+      <h3 class="benefit-title">Boost Independence</h3>
+      <p class="benefit-desc">Watch your child thrive as they learn self-sufficiency through engaging tasks.</p>
+    </div>
+  
+    <div class="benefit-card" style="animation-delay: 0.1s">
+      <div class="benefit-icon">🎯</div>
+      <h3 class="benefit-title">Enhance Development</h3>
+      <p class="benefit-desc">Foster fine motor skills and sensory exploration with purposeful, hands-on play.</p>
+    </div>
+  
+    <div class="benefit-card" style="animation-delay: 0.2s">
+      <div class="benefit-icon">💎</div>
+      <h3 class="benefit-title">Stress-Free Learning</h3>
+      <p class="benefit-desc">Integrate Montessori principles effortlessly, without complex prep or expensive tools.</p>
+    </div>
+  
+    <div class="benefit-card" style="animation-delay: 0.30000000000000004s">
+      <div class="benefit-icon">🚀</div>
+      <h3 class="benefit-title">Connect Deeper</h3>
+      <p class="benefit-desc">Create meaningful moments and stronger bonds through shared learning experiences.</p>
+    </div>
+  
+      </div>
+    </div>
+  </section>
+
+  <!-- Showcase Card Section -->
+  <section class="showcase-section">
+    <div class="container">
+      <div class="showcase-card">
+        <div class="showcase-content">
+          <h2>Actionable, Screen-Free Activities</h2>
+          <p>Discover a treasure trove of simple activities that keep your child engaged and learning, without ever needing a screen. Our workbook focuses on practical, hands-on exercises that promote natural development.</p>
+          <ul class="showcase-list">
+            <li><span>✓</span> Working parents desiring simple engagement ideas.</li><li><span>✓</span> Stay-at-home parents feeling overwhelmed by complex Montessori setups.</li><li><span>✓</span> Parents of 3-5 year olds seeking screen-free learning.</li>
+          </ul>
+        </div>
+        <div class="showcase-image">
+          <img src="https://nyrslifytgbluamxpqzq.supabase.co/storage/v1/object/public/website-images/montiminds-x3dcdz/feature1.png" alt="Actionable, Screen-Free Activities" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Feature Section 2 -->
+  <section class="feature-section">
+    <div class="container">
+      <div class="feature-grid reverse">
+        <div class="feature-content animate-in">
+          <h2>Utilize What You Already Have</h2>
+          <p>No need for expensive Montessori materials! This workbook guides you on how to turn everyday household items into powerful learning tools. Create a stimulating environment using resources readily available in your home.</p>
+        </div>
+        <div class="feature-image">
+          <div class="feature-image-bg"></div>
+          <img src="https://nyrslifytgbluamxpqzq.supabase.co/storage/v1/object/public/website-images/montiminds-x3dcdz/feature2.png" alt="Utilize What You Already Have" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Icon Features Section -->
+  <section class="icon-section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-badge">
+          <span>🎁</span> Features
+        </div>
+        <h2 class="section-title">What You Get</h2>
+      </div>
+      <div class="icon-grid">
+        
+    <div class="icon-card" style="animation-delay: 0s">
+      <div class="icon-badge">✓</div>
+      <h4>Easy Integration</h4>
+      <p>Fits seamlessly into busy schedules.</p>
+    </div>
+  
+    <div class="icon-card" style="animation-delay: 0.1s">
+      <div class="icon-badge">★</div>
+      <h4>Screen-Free Joy</h4>
+      <p>Engaging activities without digital devices.</p>
+    </div>
+  
+    <div class="icon-card" style="animation-delay: 0.2s">
+      <div class="icon-badge">◆</div>
+      <h4>Home-Based Learning</h4>
+      <p>Uses materials you already own.</p>
+    </div>
+  
+    <div class="icon-card" style="animation-delay: 0.30000000000000004s">
+      <div class="icon-badge">●</div>
+      <h4>Holistic Development</h4>
+      <p>Promotes independence, fine motor, sensory skills.</p>
+    </div>
+  
+      </div>
+    </div>
+  </section>
+
+  <!-- Target Audience Section -->
+  <section class="audience-section">
+    <div class="blob blob-3"></div>
+    <div class="container">
+      <div class="audience-grid">
+        <div class="audience-content animate-in">
+          <h2>Who is this perfect for?</h2>
+          <p>This workbook is lovingly crafted for parents who want to embrace the Montessori philosophy but need practical, time-saving solutions.</p>
+          <ul class="audience-list">
+            <li><span class="check-badge">✓</span> Working parents desiring simple engagement ideas.</li><li><span class="check-badge">✓</span> Stay-at-home parents feeling overwhelmed by complex Montessori setups.</li><li><span class="check-badge">✓</span> Parents of 3-5 year olds seeking screen-free learning.</li><li><span class="check-badge">✓</span> Caregivers who want to foster independence with everyday items.</li>
+          </ul>
+        </div>
+        <div class="audience-visual">
+          <div class="audience-image">
+            👥
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="faq-section">
+    <div class="container">
+      <div class="faq-grid">
+        <div class="faq-header">
+          <h2>Frequently Asked Questions</h2>
+          <p>Have questions? Find answers to the most common questions here.</p>
+          <div class="faq-decoration">❓</div>
+        </div>
+        <div class="faq-container">
+          
+    <div class="faq-item">
+      <input type="checkbox" id="faq-0" class="faq-toggle">
+      <label for="faq-0" class="faq-question">
+        <span>Is this workbook only for stay-at-home parents?</span>
+        <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="6,9 12,15 18,9"></polyline>
+        </svg>
+      </label>
+      <div class="faq-answer">
+        <p>Not at all! It's specifically designed for busy parents, both working and stay-at-home, who want to incorporate Montessori principles without extensive time commitment.</p>
+      </div>
+    </div>
+  
+    <div class="faq-item">
+      <input type="checkbox" id="faq-1" class="faq-toggle">
+      <label for="faq-1" class="faq-question">
+        <span>Do I need any prior Montessori experience?</span>
+        <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="6,9 12,15 18,9"></polyline>
+        </svg>
+      </label>
+      <div class="faq-answer">
+        <p>Absolutely not! The workbook is created for beginners, guiding you step-by-step through simple activities and how to set up a Montessori-aligned space.</p>
+      </div>
+    </div>
+  
+    <div class="faq-item">
+      <input type="checkbox" id="faq-2" class="faq-toggle">
+      <label for="faq-2" class="faq-question">
+        <span>What age group is this workbook suitable for?</span>
+        <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="6,9 12,15 18,9"></polyline>
+        </svg>
+      </label>
+      <div class="faq-answer">
+        <p>This interactive workbook is tailored for children aged 3-5 years old, focusing on activities appropriate for their developmental stage.</p>
+      </div>
+    </div>
+  
+    <div class="faq-item">
+      <input type="checkbox" id="faq-3" class="faq-toggle">
+      <label for="faq-3" class="faq-question">
+        <span>What kind of materials do I need?</span>
+        <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="6,9 12,15 18,9"></polyline>
+        </svg>
+      </label>
+      <div class="faq-answer">
+        <p>You'll be amazed at how many activities can be done with common household items like cups, spoons, fabrics, and natural objects. No specialized equipment is required!</p>
+      </div>
+    </div>
+  
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section class="testimonials-section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-badge">
+          <span>💬</span> Testimonials
+        </div>
+        <h2 class="section-title">What Our Customers Say</h2>
+      </div>
+      <div class="testimonials-grid">
+        
+    <div class="testimonial-card" style="animation-delay: 0s">
+      <div class="testimonial-rating">
+        ❤️❤️❤️❤️❤️
+      </div>
+      <p class="testimonial-quote">"This workbook has been a lifesaver! I can finally introduce Montessori principles without feeling like I need hours of prep. My daughter absolutely loves the activities!"</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">M</div>
+        <div class="author-info">
+          <strong>Maria S.</strong>
+          <span>Working Mom</span>
+        </div>
+      </div>
+    </div>
+  
+    <div class="testimonial-card" style="animation-delay: 0.15s">
+      <div class="testimonial-rating">
+        ❤️❤️❤️❤️❤️
+      </div>
+      <p class="testimonial-quote">"I was skeptical, but the activities are genuinely simple and my son is thriving. It's amazing what you can do with things around the house."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">D</div>
+        <div class="author-info">
+          <strong>David L.</strong>
+          <span>Single Dad</span>
+        </div>
+      </div>
+    </div>
+  
+    <div class="testimonial-card" style="animation-delay: 0.3s">
+      <div class="testimonial-rating">
+        ❤️❤️❤️❤️❤️
+      </div>
+      <p class="testimonial-quote">"Montiminds made Montessori accessible. My little one is so much more independent now, and I feel like I'm truly contributing to her development."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">J</div>
+        <div class="author-info">
+          <strong>Jessica R.</strong>
+          <span>Busy Caregiver</span>
+        </div>
+      </div>
+    </div>
+  
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA Section -->
+  <section class="final-cta">
+    <div class="container">
+      <div class="final-cta-content">
+        <h2>Unlock Your Child's Potential Today!</h2>
+        <p>Give your child the gift of joyful, independent learning. Click below to get your interactive workbook now.</p>
+        <div class="price-display">$39.95</div>
+        <a href="https://advaice.io" class="btn btn-primary">
+          Buy Now
+          <span class="btn-arrow">→</span>
+        </a>
+        <div class="trust-badges">
+          <div class="trust-badge">
+            <span>🔒</span> Secure Payment
+          </div>
+          <div class="trust-badge">
+            <span>⚡</span> Instant Access
+          </div>
+          <div class="trust-badge">
+            <span>💯</span> Satisfaction Guaranteed
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 montiminds. Built with <a href="https://loupa.ai" target="_blank">Loupa</a></p>
+    </div>
+  </footer>
+
+  <!-- Sticky Mobile CTA -->
+  <div class="sticky-cta">
+    <a href="https://advaice.io" class="btn btn-primary">
+      Buy Now - $39.95
+      <span class="btn-arrow">→</span>
+    </a>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.style.animationPlayState = 'running';
+          }
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+      
+      document.querySelectorAll('.animate-in, .benefit-card, .icon-card, .testimonial-card').forEach(el => {
+        el.style.animationPlayState = 'paused';
+        observer.observe(el);
+      });
+    });
+  </script>
+</body>
+</html>
